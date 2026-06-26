@@ -1,0 +1,1297 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Happy Birthday</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+    margin:0;
+    min-height:100vh;
+    position:relative;
+
+    background:
+    linear-gradient(
+        rgba(255,255,255,0.75),
+        rgba(255,255,255,0.75)
+    ),
+    url("images/01.haikei.png");
+
+    background-size:200px;
+    background-repeat:repeat;
+}
+
+
+.hero{
+    height:100vh;
+
+    background-image:url("images/01.top");
+    background-size:cover;
+    background-position:center;
+
+    display:flex;
+    justify-content:flex-end;
+    align-items:center;
+    flex-direction:column;
+
+    padding-bottom:120px;
+
+    color:white;
+}
+
+.hero h1{
+    font-size:60px;
+    font-family:'Playfair Display', serif;
+}
+
+.trip{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    padding:80px 30px 20px;
+
+    opacity:0;
+    transform:translateY(60px);
+    transition:all 1s ease;
+}
+
+.trip.show{
+    opacity:1;
+    transform:translateY(0);
+}
+
+.message-card{
+    background:white;
+
+    width:80%;
+    max-width:500px;
+
+    padding:30px 25px;
+
+    border-radius:30px;
+
+    box-shadow:0 10px 30px rgba(0,0,0,0.08);
+
+    text-align:center;
+}
+
+.message-card h2{
+    margin:0;
+    font-size:30px;
+    line-height:1.3;
+
+    font-family:'Zen Maru Gothic', sans-serif;
+}
+
+.sub-text{
+    color:#999;
+    font-size:14px;
+    letter-spacing:4px;
+
+    margin-top:12px;
+
+    font-family:'Zen Maru Gothic', sans-serif;
+}
+
+.plan{
+    padding:10px 30px 80px;
+
+    background:transparent;
+
+    font-family:'Zen Maru Gothic', sans-serif;
+}
+
+.plan h2{
+    margin-top:0;
+}
+
+.day-title{
+    display:inline-block;
+
+    color:#222;
+
+    font-size:32px;
+
+    font-family:'Zen Maru Gothic', sans-serif;
+
+    font-weight:bold;
+
+    background:linear-gradient(
+        transparent 55%,
+        #fff2a8 55%
+    );
+
+    padding:0 8px;
+
+    margin-left:0;
+}
+
+.timeline{
+    
+    position:relative;
+
+    max-width:500px;
+
+    margin:auto;
+}
+
+.timeline::before{
+    content:"";
+
+    position:absolute;
+
+    left:60px;
+    top:0;
+    bottom:0;
+
+    width:3px;
+
+    background:#b8d7e8;
+
+    border-radius:999px;
+}
+
+.timeline-item{
+    
+    display:flex;
+
+    gap:20px;
+
+    margin-bottom:40px;
+
+    position:relative;
+}
+
+.time{
+   
+
+    width:60px;
+
+    font-weight:bold;
+
+    font-family:'Zen Maru Gothic', sans-serif;
+}
+
+.content{
+    background:white;
+
+    padding:15px 20px;
+
+    border-radius:20px;
+
+    flex:1;
+
+    box-shadow:0 5px 15px rgba(0,0,0,0.05);
+
+    font-family:'Zen Maru Gothic', sans-serif;
+}
+
+.content p{
+    margin:0;
+}
+
+.content small{
+    color:#888;
+}
+
+.content a{
+    display:block;
+
+    text-decoration:none;
+
+    color:#222 !important;
+
+    font-weight:bold;
+
+    margin:6px 0;
+}
+
+.walk-time{
+    text-align:center;
+
+    color:#888;
+
+    font-size:14px;
+
+    margin:-10px 0 25px;
+
+    font-family:'Zen Maru Gothic', sans-serif;
+}
+
+.walk-time a{
+    text-decoration:none;
+
+    color:#888;
+}
+.spots{
+    max-width:500px;
+    margin:0 auto 100px;
+}
+
+
+.spot-card{
+    background:white;
+
+    padding:20px;
+
+    border-radius:20px;
+
+    margin-bottom:15px;
+
+    box-shadow:0 5px 15px rgba(0,0,0,0.05);
+}
+
+.spot-card h3{
+    margin:0 0 8px;
+
+    color:#444;
+}
+
+.spot-card{
+    background:white;
+
+    padding:20px;
+
+    border-radius:20px;
+
+    margin-bottom:15px;
+
+    box-shadow:0 5px 15px rgba(0,0,0,0.05);
+
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.spot-card:hover{
+    transform:translateY(-3px);
+}
+
+
+
+.spots{
+    max-width:500px;
+    margin:120px auto 100px;
+
+    text-align:center;
+}
+
+.spots h2{
+    display:inline-block;
+
+    color:#222;
+
+    font-size:32px;
+
+    font-family:'Zen Maru Gothic', sans-serif;
+
+    font-weight:bold;
+
+    background:linear-gradient(
+        transparent 55%,
+        #fff2a8 55%
+    );
+
+    padding:0 8px;
+
+    margin-left:20px;
+
+    border:none;
+}
+.stay-card{
+    background:#fffef7;
+
+    border-left:6px solid #fff2a8;
+
+    text-align:left;
+
+    padding:25px;
+}
+
+.stay-card h3{
+    margin:0 0 20px;
+
+    font-size:24px;
+
+    color:#333;
+}
+
+.stay-card p{
+    margin:0 0 20px;
+
+    line-height:1.8;
+
+    color:#666;
+}
+
+.stay-card p:last-child{
+    margin-bottom:0;
+}
+.modal{
+    display:none;
+
+    position:fixed;
+    inset:0;
+
+    background:rgba(0,0,0,0.45);
+
+    z-index:9999;
+
+    animation:fadeIn 0.25s ease;
+}
+
+#birthdayModal{
+    background:rgba(0,0,0,0.8);
+}
+.modal-content{
+    width:82%;
+    max-width:300px;
+
+    text-align:left;
+
+    padding:28px;
+
+    border-radius:24px;
+}
+
+@keyframes fadeIn{
+    from{
+        opacity:0;
+    }
+    to{
+        opacity:1;
+    }
+}
+
+@keyframes popup{
+    from{
+        opacity:0;
+        transform:translate(-50%,-50%) scale(0.9);
+    }
+
+    to{
+        opacity:1;
+        transform:translate(-50%,-50%) scale(1);
+    }
+}
+
+.modal-content button{
+    margin-top:20px;
+
+    padding:10px 25px;
+
+    border:none;
+
+    border-radius:999px;
+
+    background:#222;
+
+    color:white;
+
+    cursor:pointer;
+}
+
+.modal-content h3{
+    margin:0;
+    font-size:24px;
+}
+
+.modal-sub{
+    margin-top:4px;
+    color:#888;
+    font-size:13px;
+}
+
+.info-block{
+    margin-top:18px;
+
+    line-height:1.8;
+
+    color:#555;
+}
+
+.modal-content{
+    position:absolute;
+
+    top:50%;
+    left:50%;
+
+    transform:translate(-50%,-50%);
+
+    background:white;
+
+    box-shadow:0 15px 40px rgba(0,0,0,0.15);
+
+    animation:popup 0.35s ease forwards;
+}
+
+.detail-link{
+    display:block;
+
+    margin-top:15px;
+
+    font-size:12px;
+
+    color:#7aa8c5;
+
+    font-weight:bold;
+
+    letter-spacing:1px;
+}
+
+.spot-header{
+    display:flex;
+
+    align-items:baseline;
+
+    gap:12px;
+}
+
+.spot-header h3{
+    margin:0;
+}
+
+.spot-header p{
+    margin:0;
+
+    font-size:14px;
+
+    color:#777;
+}
+
+.spot-desc{
+    margin:10px 0 0;
+
+    font-size:14px;
+
+    color:#777;
+
+    line-height:1.6;
+}
+
+.spot-title{
+    display:flex;
+
+    align-items:center;
+
+    gap:10px;
+}
+
+.spot-title h3{
+    margin:0;
+}
+
+.spot-tag{
+    background:#222;
+
+    color:white;
+
+    font-size:11px;
+
+    padding:4px 10px;
+
+    border-radius:999px;
+}
+
+.spot-card{
+    background:#fffefb;
+}
+
+.food-card{
+    position:relative;
+
+    display:flex;
+
+    align-items:center;
+
+    gap:18px;
+
+    overflow:visible;
+}
+
+.food-label{
+    position:absolute;
+
+    top:-10px;
+    left:20px;
+
+    background:#f5d7df;
+
+    padding:6px 16px;
+
+    border-radius:10px;
+
+    font-size:22px;
+
+    font-weight:bold;
+
+    color:#222;
+
+    z-index:10;
+
+    box-shadow:0 3px 10px rgba(0,0,0,0.08);
+}
+
+.food-photo{
+    width:90px;
+    height:90px;
+
+    object-fit:cover;
+
+    border-radius:16px;
+
+    flex-shrink:0;
+}
+
+.food-info{
+
+    display:flex;
+
+    flex-direction:column;
+
+    justify-content:center;
+
+    align-items:flex-start;
+
+    gap:12px;
+
+    flex:1;
+
+    margin-top:25px;
+}
+
+.food-desc{
+    margin:0;
+
+    color:#666;
+
+    font-size:14px;
+
+    line-height:1.6;
+}
+
+.food-left{
+    display:flex;
+
+    flex-direction:column;
+
+    gap:12px;
+}
+
+.food-info{
+    align-items:flex-start;
+}
+
+.food-info h3{
+    margin:0;
+}
+
+.food-card a{
+    text-decoration:none;
+}
+
+.food-card h3{
+    text-decoration:none;
+}
+
+.food-desc{
+    text-decoration:none;
+}
+
+.spot-tag{
+    display:inline-block;
+
+    width:auto;
+
+    padding:8px 14px;
+}
+
+.spot-card a{
+    text-decoration:none;
+    color:inherit;
+}
+
+.spot-tag{
+    display:inline-block;
+    width:auto;
+    align-self:flex-start;
+}
+
+.gourmet-card{
+    background:white;
+
+    border-radius:24px;
+
+    overflow:hidden;
+
+    box-shadow:0 5px 15px rgba(0,0,0,0.05);
+}
+
+.gourmet-photo{
+    width:100%;
+    height:140px;
+
+    object-fit:cover;
+
+    display:block;
+}
+
+.gourmet-body{
+    padding:24px;
+}
+
+.gourmet-body h3{
+    margin:0 0 16px;
+}
+
+.gourmet-body p{
+    margin:0 0 14px;
+
+    color:#666;
+}
+
+.gourmet-card-link{
+    display:block;
+
+    margin-bottom:30px;
+
+    text-decoration:none;
+
+    color:inherit;
+}
+
+.start-btn{
+    margin-top:40px;
+
+    padding:14px 42px;
+
+    border:none;
+
+    border-radius:999px;
+
+    background:white;
+
+    color:#222;
+
+    font-size:16px;
+
+    letter-spacing:3px;
+
+    cursor:pointer;
+
+    transition:.3s;
+}
+
+.start-btn:hover{
+    transform:translateY(-3px);
+}
+.birthday-content{
+    position:absolute;
+
+    top:50%;
+    left:50%;
+
+    transform:translate(-50%,-50%);
+
+    width:auto !important;
+    max-width:none !important;
+
+    padding:0 !important;
+
+    background:transparent !important;
+
+    border-radius:0 !important;
+
+    box-shadow:none !important;
+
+    animation:none;
+}
+
+.birthday-image{
+    display:block;
+
+    width:320px;
+    height:auto;
+
+    border-radius:20px;
+}
+.close-birthday{
+    position:absolute;
+
+    top:-18px;
+    right:-18px;
+
+    width:48px;
+    height:48px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    padding:0;
+
+    border:none;
+    border-radius:50%;
+
+    background:#222;
+    color:#fff;
+
+    font-size:24px;
+    line-height:1;
+
+    cursor:pointer;
+
+    z-index:100;
+}
+
+.fade-up{
+    opacity:0;
+
+    transform:translateY(40px);
+
+    transition:all .8s ease;
+}
+
+.fade-up.show{
+    opacity:1;
+
+    transform:translateY(0);
+}
+
+</style>
+
+</head>
+
+<body>
+
+<section class="hero" id="hero">
+
+    <h1 id="title">
+        Happy Birthday
+    </h1>
+<button class="start-btn" onclick="startTrip()">
+    START
+</button>
+</section>
+
+<section class="trip" id="trip">
+
+    <div class="message-card" onclick="openModal('birthdayModal')">
+
+        <h2>
+            誕生日<br>
+            おめでとう！
+        </h2>
+
+        <p class="sub-text">
+            22歳 START
+        </p>
+
+    </div>
+
+</section>
+
+<div id="birthdayModal" class="modal">
+
+    <div class="modal-content birthday-content">
+
+        <button
+            class="close-birthday"
+            onclick="closeModal('birthdayModal')">
+            ×
+        </button>
+
+        <img
+            src="images/01.coad.png"
+            class="birthday-image"
+        >
+
+    </div>
+
+</div>
+<section class="plan">
+
+<div style="height:50px;"></div>
+
+<h2 class="day-title">
+    7月2日
+</h2>
+
+<div style="height:20px;"></div>
+
+    <div class="timeline">
+
+        <div class="timeline-item">
+            <div class="time">7:10</div>
+
+            <div class="content">
+                <a href="https://maps.google.com/?q=吉祥寺駅" target="_blank">
+                    吉祥寺駅
+                </a>
+            </div>
+        </div>
+
+        <div class="timeline-item">
+            <div class="time">11:00</div>
+
+            <div class="content">
+                <a href="https://maps.google.com/?q=草津温泉バスターミナル" target="_blank">
+                    草津温泉バスターミナル
+                </a>
+            </div>
+       </div>
+
+<div class="walk-time">
+
+    <a
+    href="https://www.google.com/maps/dir/?api=1&origin=草津温泉バスターミナル&destination=喜びの宿高松&travelmode=walking"
+    target="_blank">
+
+        徒歩約7分
+
+    </a>
+
+</div>
+
+<div class="timeline-item">
+    <div class="time">14:00</div>
+    <div class="content">
+
+
+<a href="https://www.h-takamatsu.com/" target="_blank">
+    喜びの宿 高松
+</a>
+
+<small>
+    チェックイン
+</small>
+
+    </div>
+
+</div>
+<div class="timeline-item">
+    <div class="time">18:00</div>
+
+    <div class="content">
+        <a href="https://www.h-takamatsu.com/" target="_blank">
+            夕食
+        </a>
+
+    </div>
+</div>
+</div>
+<div class="spot-card stay-card">
+
+    <h3>宿泊情報</h3>
+
+    <p>
+        <strong>🍽 夕食</strong><br>
+        上州和牛をメインにした和食膳<br>
+        19:30までにスタート
+    </p>
+
+    <p>
+        <strong>☀ 朝食</strong><br>
+        バイキング<br>
+        最上階のダイニング「喜望峯」
+    </p>
+
+    <p>
+        <strong>♨ 温泉</strong><br>
+        湯畑源泉かけ流し
+    </p>
+
+</div>
+<div style="height:50px;"></div>
+
+<h2 class="day-title">
+    周辺スポット
+</h2>
+
+<div style="height:35px;"></div>
+
+<div class="spot-card" onclick="openModal('yumomiModal')">
+
+    <div class="spot-title">
+
+        <h3>熱乃湯</h3>
+
+        <span class="spot-tag">
+            体験
+        </span>
+        
+
+    </div>
+
+    <span class="detail-link">
+        詳細を見る →
+    </span>
+
+</div>
+
+<div class="spot-card" onclick="openModal('sainokawaraModal')">
+
+    <div class="spot-title">
+
+    <h3>西の河原公園</h3>
+
+    <span class="spot-tag">
+        散策
+    </span>
+
+</div>
+
+    <span class="detail-link">
+        詳細を見る →
+    </span>
+
+</div>
+
+<div class="spot-card" onclick="openModal('inariModal')">
+
+    <div class="spot-title">
+
+    <h3>穴守稲荷神社</h3>
+
+    <span class="spot-tag">
+        神社
+    </span>
+
+</div>
+
+    <span class="detail-link">
+        詳細を見る →
+    </span>
+
+</div>
+
+<div class="spot-card" onclick="openModal('kosenjiModal')">
+
+    <div class="spot-title">
+
+        <h3>光泉寺</h3>
+
+        <span class="spot-tag">
+            お寺
+        </span>
+
+    </div>
+
+    <span class="detail-link">
+        詳細を見る →
+    </span>
+
+</div>
+
+
+<div class="spot-card" onclick="openModal('bathModal')">
+
+   <div class="spot-title">
+
+    <h3>一井温泉</h3>
+
+    <span class="spot-tag">
+        お土産
+    </span>
+
+    <span class="spot-tag">
+        体験
+    </span>
+
+</div>
+
+    <span class="detail-link">
+        詳細を見る →
+    </span>
+
+</div>
+
+
+<div id="yumomiModal" class="modal">
+
+    <div class="modal-content">
+
+        <h3>熱乃湯</h3>
+
+        <p class="modal-sub">
+            湯もみショー情報
+        </p>
+
+        <div class="info-block">
+            <strong>🎫 料金</strong><br>
+            700円
+        </div>
+
+        <div class="info-block">
+            <strong>🕒 開催時間</strong><br>
+            15:30 / 16:00 / 16:30<br>
+            （30分前からチケット販売）
+        </div>
+
+        <div class="info-block">
+            <strong>💺 おすすめ席</strong><br>
+            1F：ステージ近くで迫力◎<br>
+            2F：全体が見やすくゆったり
+        </div>
+
+        <button onclick="closeModal('yumomiModal')">
+            CLOSE
+        </button>
+
+    </div>
+
+</div>
+
+
+
+<div id="sainokawaraModal" class="modal">
+
+    <div class="modal-content">
+
+        <h3>西の河原公園</h3>
+
+        <p class="modal-sub">
+            散策スポット情報
+        </p>
+
+        <div class="info-block">
+            <strong>♨ 足湯</strong><br>
+            無料で利用可能
+        </div>
+
+        <div class="info-block">
+            <strong>🎫 三湯めぐり</strong><br>
+            三湯めぐり対象施設
+        </div>
+
+                <div class="info-block">
+            <strong>🌙 おすすめ時間</strong><br>
+            ライトアップ開催<br>
+            ～22:00頃まで
+        </div>
+
+        <button onclick="closeModal('sainokawaraModal')">
+            CLOSE
+        </button>
+
+    </div>
+
+</div>
+
+<div id="inariModal" class="modal">
+
+    <div class="modal-content">
+
+        <h3>穴守稲荷神社</h3>
+
+        <p class="modal-sub">
+            パワースポット情報
+        </p>
+
+        <div class="info-block">
+            <strong>⛩ ご利益</strong><br>
+            開運招福
+        </div>
+
+        <div class="info-block">
+            <strong>✨ 有名なもの</strong><br>
+            「開運の砂」
+        </div>
+
+        <div class="info-block">
+            <strong>📍 おすすめ</strong><br>
+            草津散策の途中に立ち寄れる静かな神社
+        </div>
+
+        <button onclick="closeModal('inariModal')">
+            CLOSE
+        </button>
+
+    </div>
+
+</div>
+
+<div id="kosenjiModal" class="modal">
+
+    <div class="modal-content">
+
+        <h3>光泉寺</h3>
+
+        <p class="modal-sub">
+            湯畑すぐそばの絶景スポット
+        </p>
+
+        <div class="info-block">
+            <strong>📍 場所</strong><br>
+            湯畑横の階段を上った先
+        </div>
+
+        <div class="info-block">
+            <strong>📸 おすすめ</strong><br>
+            草津の街並みを見渡せる景色が魅力
+        </div>
+
+        <div class="info-block">
+            <strong>✨ 見どころ</strong><br>
+            長い階段と境内が写真映え◎
+        </div>
+
+        <button onclick="closeModal('kosenjiModal')">
+            CLOSE
+        </button>
+
+    </div>
+
+</div>
+
+<div id="bathModal" class="modal">
+
+    <div class="modal-content">
+
+        <h3>一井温泉</h3>
+
+        <p class="modal-sub">
+            一井おみやげセンター<br>
+        </p>
+
+        <div class="info-block">
+            <strong>🛁 体験内容</strong><br>
+            オリジナル入浴剤作り
+        </div>
+
+        <div class="info-block">
+            <strong>📍 場所</strong><br>
+            ホテル一井 おみやげセンター
+        </div>
+
+        <div class="info-block">
+            <strong>🕒 営業時間</strong><br>
+            8:30〜21:30
+        </div>
+
+        <button onclick="closeModal('bathModal')">
+            CLOSE
+        </button>
+
+    </div>
+
+</div>
+
+<div style="height:70px;"></div>
+
+<h2 class="day-title">
+    グルメ
+</h2>
+
+<div style="height:35px;"></div>
+
+<a
+href="https://tabelog.com/gunma/A1004/A100402/10000426/"
+target="_blank"
+class="gourmet-card-link">
+
+    <div class="gourmet-card">
+
+        <img
+            src="images/01.iiyamatei.png"
+            class="gourmet-photo"
+        >
+
+        <div class="gourmet-body">
+
+            <h3>いいやま亭</h3>
+
+            <p>
+                具材たっぷりの釜飯
+            </p>
+
+            <span class="detail-link">
+                食べログを見る →
+            </span>
+
+        </div>
+
+    </div>
+
+</a>
+
+<a
+href="https://s.tabelog.com/gunma/A1004/A100402/10022740/"
+target="_blank"
+class="gourmet-card-link">
+
+    <div class="gourmet-card">
+
+        <img
+    src="images/01.tuki.jpg"
+    class="gourmet-photo"
+>
+
+        <div class="gourmet-body">
+
+            <h3>月の貌</h3>
+
+            <p>
+                裏草津にある開放的なカフェ
+            </p>
+
+            <span class="detail-link">
+                食べログを見る →
+            </span>
+
+        </div>
+
+    </div>
+
+</a>
+
+</section>
+<script>
+
+window.addEventListener("scroll", function(){
+
+    const scrollY = window.scrollY;
+
+    const title = document.getElementById("title");
+    const hero = document.getElementById("hero");
+    const trip = document.getElementById("trip");
+
+    const opacity = Math.max(0, 1 - scrollY / 500);
+
+    title.style.opacity = opacity;
+    hero.style.opacity = opacity;
+
+    if(scrollY > 300){
+        trip.classList.add("show");
+    }
+
+});
+function openModal(id){
+    document.getElementById(id).style.display = "block";
+}
+
+function closeModal(id){
+    document.getElementById(id).style.display = "none";
+}
+function startTrip(){
+
+    document.getElementById("trip").scrollIntoView({
+        behavior:"smooth"
+    });
+
+}
+</script>
+
+</body>
+
+</html>
